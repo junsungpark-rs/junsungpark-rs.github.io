@@ -1,35 +1,50 @@
 <!DOCTYPE html>
 
 <html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="Junsung Park, atmospheric remote sensing scientist working on TEMPO ozone and GEMS nitrogen dioxide." name="description"/><title>Junsung Park · Atmospheric Remote Sensing</title><link href="styles.css" rel="stylesheet"/><link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png"/><style>
+.visit-overview {
+  display:flex; align-items:center; justify-content:center;
+  gap:clamp(12px,3vw,32px); margin:0 0 23px;
+}
 .visit-stats {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:6px 10px;
-  margin:0 0 22px;
-  color:#607785;
-  font-size:12px;
-  line-height:1.5;
-  font-weight:500;
-  letter-spacing:.02em;
+  display:grid; gap:8px; min-width:88px; flex:0 0 auto;
+  color:#607785; font-size:12px; line-height:1.4; font-weight:500;
+  font-variant-numeric:tabular-nums; text-align:center;
 }
 .visit-stats strong {
-  color:#39768d;
-  font-weight:700;
-  font-variant-numeric:tabular-nums;
+  display:block; color:#39768d; font-size:19px;
+  line-height:1.25; font-weight:700;
 }
-.visit-stats .visit-separator {color:#a5b5be;}
+.visitor-map {flex:0 1 240px; min-width:0; margin:0; text-align:center;}
+.visitor-map svg {display:block; width:100%; height:auto; max-height:112px; overflow:visible;}
+.visitor-map .map-land {fill:#dce5e8; stroke:#fff; stroke-width:.32; fill-rule:evenodd;}
+.visitor-map .map-dot {fill:#1c888a; stroke:#fff; stroke-width:1.4; opacity:.9; cursor:pointer;}
+.visitor-map .map-dot:hover,.visitor-map .map-dot:focus {fill:#125e65; opacity:1; stroke:#164d56; outline:none;}
+.visitor-map figcaption {font-size:10px; line-height:1.36; color:#607785; margin-top:3px;}
+.visitor-map figcaption a {color:inherit; text-decoration:none;}
+.visitor-map figcaption a:hover,.visitor-map figcaption a:focus {text-decoration:underline;}
+#visitor-map-detail {min-height:1.36em; display:block; font-weight:600; color:#39768d;}
 @media (max-width:600px) {
-  .visit-stats {margin-bottom:16px;}
+  .visit-overview {gap:14px; margin-bottom:20px;}
+  .visitor-map {flex-basis:220px;}
 }
 </style>
 </head><body>
 <a class="skip" href="#main">Skip to content</a><header><div class="nav"><a class="identity" href="#home"><span class="mark">JP</span><span><b>Junsung Park, Ph.D.</b><small>Atmospheric remote sensing</small></span></a><button aria-controls="navlinks" aria-expanded="false" class="menu" id="menu">Menu</button><nav aria-label="Main navigation" id="navlinks"><a href="#research">Research</a><a href="#publications">Publications</a><a href="#background">Background</a><a href="#awards">Awards &amp; funding</a><a href="#activities">Activities</a><a href="#resources">Data &amp; tools</a><a href="#contact">Contact</a></nav></div></header>
-<main id="main"><section class="hero wrap" id="home"><div class="intro"><div class="visit-stats" aria-label="Website visits" title="Counted visits; daily date in UTC. Statistics may take a few hours to update.">
-  <span>Today&nbsp; <strong id="visits-today">—</strong></span>
-  <span class="visit-separator" aria-hidden="true">·</span>
-  <span>Total Visits&nbsp; <strong id="visits-total">—</strong></span>
+<main id="main"><section class="hero wrap" id="home"><div class="intro"><div class="visit-overview">
+  <div class="visit-stats" aria-label="Website visits" title="Counted visits; daily date in UTC. Statistics may take a few hours to update.">
+    <span>Today <strong id="visits-today">—</strong></span>
+    <span>Total Visits <strong id="visits-total">—</strong></span>
+  </div>
+  <figure class="visitor-map" aria-label="Visitors by country">
+    <svg id="visitor-world-map" viewBox="0 0 480 240" role="group" aria-label="Approximate visitor locations by country, not exact addresses or cities">
+      <title>Worldwide visits by country</title>
+      <g id="visitor-map-land" aria-hidden="true"></g>
+      <g id="visitor-map-dots"></g>
+    </svg>
+    <figcaption><span id="visitor-map-detail" aria-live="polite">Map awaiting first update</span>
+      <span id="visitor-map-credit">Daily map · <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a></span>
+    </figcaption>
+  </figure>
 </div>
 <p class="kicker"><span class="dot"></span> Physicist · Cambridge, Massachusetts</p><h1>Our atmosphere<br/>never <em>stands still.</em></h1><p class="lede">I use satellite spectroscopy to understand how atmospheric composition changes across hours, regions, and altitudes.</p><p class="intro-note">Smithsonian Astrophysical Observatory<br/>Center for Astrophysics | Harvard &amp; Smithsonian</p><div class="links"><a class="button" href="#research">Explore my research <span>↓</span></a><a href="https://www.cfa.harvard.edu/people/junsung-park">Institutional profile ↗</a><a href="https://orcid.org/0000-0002-5343-4246">ORCID ↗</a></div></div>
 <div aria-label="Interactive TEMPO observation viewer" class="demo"><div class="demo-top"><div><p class="kicker">An atmosphere in motion</p><h2>Same place. Different hour.</h2></div><span class="data-tag">Real observations</span></div><div aria-label="Region" class="region" role="group"><button aria-pressed="true" data-region="ne">U.S. Northeast</button><button aria-pressed="false" data-region="ca">Southern California</button></div><div class="map-frame"><img alt="TEMPO tropospheric nitrogen dioxide over the U.S. Northeast at 12:14 EDT" id="mission-image" src="assets/ne-noon.png"/><span id="image-time">12:14 EDT</span></div><div class="range-head"><label for="hour">2 August 2023</label><b id="hour-label">Midday</b></div><input aria-label="Switch observation time" id="hour" max="1" min="0" step="1" type="range" value="0"/><div class="range-labels"><button data-time="0">12:14 EDT</button><button data-time="1">16:24 EDT</button></div><p aria-live="polite" class="demo-text" id="demo-text">Compare the midday and afternoon distributions of tropospheric NO₂ over the Northeast.</p><p class="credit">NASA TEMPO first light. Kel Elkins, Trent Schindler &amp; Cindy Starr / NASA SVS. <a href="https://www.nasa.gov/news-release/nasa-shares-first-images-from-us-pollution-monitoring-instrument/">Original imagery ↗</a></p></div></section>
@@ -83,6 +98,78 @@
   refreshCounts();
   // Update automatically while a visitor leaves the page open.
   setInterval(refreshCounts, 15 * 60 * 1000);
+})();
+</script>
+<script>
+(function () {
+  // Public, server-generated aggregate data; no analytics API key in the browser.
+  const ns = 'http://www.w3.org/2000/svg';
+  const land = document.getElementById('visitor-map-land');
+  const dots = document.getElementById('visitor-map-dots');
+  const detail = document.getElementById('visitor-map-detail');
+  const credit = document.getElementById('visitor-map-credit');
+  let summary = 'Map awaiting first update';
+  let selected = null;
+  function node(type, attributes) {
+    const el = document.createElementNS(ns, type);
+    Object.keys(attributes).forEach(function (key) { el.setAttribute(key, attributes[key]); });
+    return el;
+  }
+  function showSummary() {
+    detail.textContent = selected || summary;
+  }
+  function render(data) {
+    if (data.schema !== 1 || !Array.isArray(data.paths) || !Array.isArray(data.countries)) {
+      throw new Error('Invalid visitor map data');
+    }
+    const landNodes = document.createDocumentFragment();
+    data.paths.forEach(function (d) {
+      if (typeof d === 'string' && /^[MLZ0-9.,\-]+$/.test(d)) {
+        landNodes.appendChild(node('path', {'class':'map-land',d:d}));
+      }
+    });
+    const rows = data.countries.filter(function (c) {
+      return c && typeof c.name === 'string' && Number.isFinite(c.count) && c.count > 0 &&
+        Number.isFinite(c.x) && c.x >= 0 && c.x <= 480 &&
+        Number.isFinite(c.y) && c.y >= 0 && c.y <= 240;
+    });
+    const largest = Math.max(1, ...rows.map(function (c) { return c.count; }));
+    const dotNodes = document.createDocumentFragment();
+    rows.slice().sort(function (a,b) { return b.count-a.count; }).forEach(function (country) {
+      const radius = 4.5 + Math.min(10, 8 * Math.sqrt(country.count/largest));
+      const label = country.name + ' · ' + country.count.toLocaleString('en-US') +
+        (country.count === 1 ? ' visit' : ' visits');
+      const marker = node('circle', {cx:country.x,cy:country.y,r:radius,
+        'class':'map-dot',tabindex:'0',role:'button','aria-label':label});
+      const title = node('title', {}); title.textContent = label; marker.appendChild(title);
+      marker.addEventListener('mouseenter', function () { detail.textContent = label; });
+      marker.addEventListener('mouseleave', showSummary);
+      marker.addEventListener('focus', function () { detail.textContent = label; });
+      marker.addEventListener('blur', showSummary);
+      function select() { selected = selected === label ? null : label; showSummary(); }
+      marker.addEventListener('click', select);
+      marker.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(); }
+      });
+      dotNodes.appendChild(marker);
+    });
+    land.replaceChildren(landNodes); dots.replaceChildren(dotNodes);
+    if (data.updated_at) {
+      summary = rows.length ? rows.length.toLocaleString('en-US') +
+        (rows.length === 1 ? ' country / area reached' : ' countries / areas reached') : 'No country data yet';
+      if (Number.isFinite(data.unmapped_visits) && data.unmapped_visits > 0) {
+        summary += ' · ' + data.unmapped_visits.toLocaleString('en-US') + ' unmapped';
+      }
+      credit.title = 'Country-level aggregates · Last update: ' + data.updated_at;
+    } else {
+      summary = 'Map awaiting first update';
+    }
+    showSummary();
+  }
+  fetch('assets/visitor-map.json', {cache:'no-cache'})
+    .then(function (r) { if (!r.ok) throw new Error('Visitor map not yet available'); return r.json(); })
+    .then(render)
+    .catch(function () { showSummary(); });
 })();
 </script>
 </body></html>

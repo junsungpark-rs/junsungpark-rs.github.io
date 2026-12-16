@@ -31,13 +31,21 @@ jobs:
           else
             python3 update_metrics.py
           fi
-      - name: Save citation cache
+      - name: Refresh visitor map
+        env:
+          GOATCOUNTER_API_KEY: ${{ secrets.GOATCOUNTER_API_KEY }}
+        run: python3 update_visitors.py
+        continue-on-error: true
+      - name: Save citation and visitor map caches
         run: |
-          if ! git diff --quiet -- metrics.js; then
+          git add metrics.js
+          if [ -f assets/visitor-map.json ]; then
+            git add assets/visitor-map.json
+          fi
+          if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add metrics.js
-            git commit -m 'Refresh research metrics'
+            git commit -m 'Refresh research and visitor statistics'
             git push || echo 'Cache commit could not be pushed; deploying current snapshot only.'
           fi
       - uses: actions/configure-pages@v5

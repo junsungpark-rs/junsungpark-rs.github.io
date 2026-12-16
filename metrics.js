@@ -47,7 +47,7 @@ window.RESEARCH_METRICS = {
       "updated": "2026-12-16"
     },
     "10.1175/bams-d-18-0013.1": {
-      "count": 488,
+      "count": 489,
       "url": "https://openalex.org/W2969580756",
       "updated": "2026-12-16"
     },

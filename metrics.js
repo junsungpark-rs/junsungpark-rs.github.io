@@ -265,5 +265,5 @@ window.RESEARCH_METRICS = {
     }
   },
   "last_success": "2026-12-16",
-  "if_last_review": null
+  "if_last_review": "2026-12-16"
 };

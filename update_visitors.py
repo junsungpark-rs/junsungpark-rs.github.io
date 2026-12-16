@@ -39,6 +39,8 @@ def all_stats(token, end):
         query = urlencode({"start": START, "end": end, "limit": 100, "offset": offset})
         data = get_json(API + "?" + query, token)
         batch = data.get("stats")
+        if batch is None and "stats" in data:
+            batch = []
         if not isinstance(batch, list):
             raise ValueError("GoatCounter response is missing the stats list.")
         rows.extend(batch)
@@ -173,7 +175,8 @@ def make_map(geography, rows, updated_at):
     paths, countries, aliases = make_geography(geography)
     dots, unmapped = aggregate(rows, countries, aliases)
     return {"schema": 1, "source": SOURCE, "updated_at": updated_at,
-            "paths": paths, "countries": dots, "unmapped_visits": unmapped}
+            "paths": paths, "country_catalog": countries, "country_aliases": aliases,
+            "countries": dots, "unmapped_visits": unmapped}
 
 
 def write_map(data):

@@ -31,7 +31,7 @@
 </head><body>
 <a class="skip" href="#main">Skip to content</a><header><div class="nav"><a class="identity" href="#home"><span class="mark">JP</span><span><b>Junsung Park, Ph.D.</b><small>Atmospheric remote sensing</small></span></a><button aria-controls="navlinks" aria-expanded="false" class="menu" id="menu">Menu</button><nav aria-label="Main navigation" id="navlinks"><a href="#research">Research</a><a href="#publications">Publications</a><a href="#background">Background</a><a href="#awards">Awards &amp; funding</a><a href="#activities">Activities</a><a href="#resources">Data &amp; tools</a><a href="#contact">Contact</a></nav></div></header>
 <main id="main"><section class="hero wrap" id="home"><div class="intro"><div class="visit-overview">
-  <div class="visit-stats" aria-label="Website visits" title="Counted visits; daily date in UTC. Statistics may take a few hours to update.">
+  <div class="visit-stats" aria-label="Website visits" title="Counted visits; date in UTC. Live statistics refresh about every 30–60 seconds when available.">
     <span>Today <strong id="visits-today">—</strong></span>
     <span>Total Visits <strong id="visits-total">—</strong></span>
   </div>
@@ -58,46 +58,14 @@
 <section class="wrap section" id="resources"><p class="kicker">Open science</p><h2 class="section-title">Data &amp; documentation.</h2><h3 style="margin:24px 0 10px">TEMPO O3PROF · Ozone profile</h3><div class="resources"><a href="https://asdc.larc.nasa.gov/documents/tempo/TEMPO_ATBD_OzoneProfile_V1.0.pdf"><b>Retrieval Algorithm Theoretical Basis Document (ATBD)</b><span>v1.0 · April 10, 2026 · Junsung Park, Xiong Liu, Juseon Bak &amp; Kelly Chance · NASA ASDC ↗</span></a><a href="https://asdc.larc.nasa.gov/documents/tempo/guide/V2.1_User_guide_O3PROF.pdf"><b>Ozone Profile Level 2 and 3 User Guide</b><span>v2.1 · January 6, 2026 · NASA ASDC ↗</span></a></div><h3 style="margin:24px 0 10px">TEMPO O3TOT · Total column ozone</h3><div class="resources"><a href="https://asdc.larc.nasa.gov/documents/tempo/V2.2_TEMPO_O3TOT_Algorithm_description.pdf"><b>Total Ozone Retrieval Algorithm Description</b><span>v2.2 · February 23, 2026 · NASA ASDC ↗</span></a><a href="https://asdc.larc.nasa.gov/documents/tempo/guide/V2.3_User_guide_O3TOT.pdf"><b>Total Ozone Level 2 and 3 User Guide</b><span>v2.3 · March 26, 2026 · NASA ASDC ↗</span></a></div><h3 style="margin:24px 0 10px">GEMS NO₂ · Nitrogen dioxide</h3><div class="resources"><a href="https://nesc.nier.go.kr/en/html/satellite/doc/doc.do"><b>GEMS NO₂ Algorithm Theoretical Basis Document (ATBD)</b><span>NIER official ATBD portal · Select NO₂ from the product menu ↗</span></a><a href="https://nesc.nier.go.kr/en/html/satellite/guide/guide.do"><b>GEMS NO₂ User Guide</b><span>NIER official user guide portal · Select NO₂ from the product menu ↗</span></a></div><h3 style="margin:24px 0 10px">Data access &amp; supporting observations</h3><div class="resources"><a href="https://weather.ndc.nasa.gov/tempo/data-products.html"><b>TEMPO data products</b><span>NASA data access and visualization tools ↗</span></a><a href="https://nesc.nier.go.kr/en/html/index.do"><b>GEMS data portal</b><span>NIER Environmental Satellite Center ↗</span></a><a href="https://nesc.nier.go.kr/en/html/cntnts/68/outputs/no2.do"><b>GEMS NO₂ product overview</b><span>Level 2 and gridded Level 3 products · NIER ↗</span></a><a href="https://www.pandonia-global-network.org/"><b>Pandonia Global Network</b><span>Ground-based atmospheric observations ↗</span></a></div></section>
 <section class="wrap section contact" id="contact"><p class="kicker">Contact</p><h2 class="section-title">Let's talk about the atmosphere.</h2><p>I welcome scientific discussions and collaborations in atmospheric composition, satellite retrievals and air quality.</p><a class="email" href="mailto:joonsung.park@cfa.harvard.edu">joonsung.park@cfa.harvard.edu ↗</a></section></main><footer class="wrap"><span>© 2026 Junsung Park · Personal academic website</span><span>Mission imagery credited above. Not an official institutional website.</span><a href="#home">Back to top ↑</a></footer><script src="metrics.js"></script><script src="script.js"></script><script>
 (function () {
-  // Use the GoatCounter account created for this website.
-  // Enable "Allow adding visitor counts on your website" in GoatCounter.
+  // Record visits through the same existing GoatCounter account.
   if (location.protocol !== 'https:' ||
       location.hostname !== 'junsungpark-rs.github.io') return;
-  const base = 'https://junsungpark-rs.goatcounter.com';
-  const counter = base + '/counter/TOTAL.json';
-
-  // Start collecting visits with GoatCounter's standard privacy-conscious script.
   const tracking = document.createElement('script');
   tracking.async = true;
-  tracking.setAttribute('data-goatcounter', base + '/count');
+  tracking.setAttribute('data-goatcounter', 'https://junsungpark-rs.goatcounter.com/count');
   tracking.src = 'https://gc.zgo.at/count.js';
   document.head.appendChild(tracking);
-
-  function displayCount(id, query) {
-    fetch(counter + query, {credentials:'omit'})
-      .then(function (response) {
-        if (!response.ok) throw new Error('Statistics unavailable');
-        return response.json();
-      })
-      .then(function (data) {
-        if ((typeof data.count === 'number' && Number.isFinite(data.count) && data.count >= 0) ||
-            (typeof data.count === 'string' && /^\d[\d, .\u00a0\u202f]*$/.test(data.count))) {
-          document.getElementById(id).textContent = String(data.count);
-        }
-      })
-      .catch(function () {
-        // Leave the dash visible if data is not yet available or access is blocked.
-      });
-  }
-
-  function refreshCounts() {
-    const today = new Date().toISOString().slice(0, 10);
-    displayCount('visits-today', '?start=' + today + '&end=' + today);
-    displayCount('visits-total', '');
-  }
-
-  refreshCounts();
-  // Update automatically while a visitor leaves the page open.
-  setInterval(refreshCounts, 15 * 60 * 1000);
 })();
 </script>
 <script>
@@ -108,8 +76,16 @@
   const dots = document.getElementById('visitor-map-dots');
   const detail = document.getElementById('visitor-map-detail');
   const credit = document.getElementById('visitor-map-credit');
+  const liveEndpoint = 'https://visitor-stats.junsung2ek.workers.dev/stats';
+  const publicEndpoint = 'https://junsungpark-rs.goatcounter.com/counter/TOTAL.json';
   let summary = 'Map awaiting first update';
   let selected = null;
+  let baseMap = null;
+  let latestLive = null;
+  let inFlight = false;
+  let lastAttempt = 0;
+  let renderedPaths = null;
+  let renderedDots = null;
   function node(type, attributes) {
     const el = document.createElementNS(ns, type);
     Object.keys(attributes).forEach(function (key) { el.setAttribute(key, attributes[key]); });
@@ -153,7 +129,17 @@
       });
       dotNodes.appendChild(marker);
     });
-    land.replaceChildren(landNodes); dots.replaceChildren(dotNodes);
+    const pathSignature = data.paths;
+    if (renderedPaths !== pathSignature) {
+      land.replaceChildren(landNodes);
+      renderedPaths = pathSignature;
+    }
+    const dotSignature = JSON.stringify(rows);
+    if (renderedDots !== dotSignature) {
+      dots.replaceChildren(dotNodes);
+      renderedDots = dotSignature;
+      selected = null;
+    }
     if (data.updated_at) {
       summary = rows.length ? rows.length.toLocaleString('en-US') +
         (rows.length === 1 ? ' country / area reached' : ' countries / areas reached') : 'No country data yet';
@@ -166,10 +152,103 @@
     }
     showSummary();
   }
+  function setMode(live) {
+    if (credit.firstChild && credit.firstChild.nodeType === 3) {
+      credit.firstChild.textContent = live ? 'Live map · ' : 'Daily map · ';
+    }
+  }
+  function formatCount(n) {
+    return Number.isSafeInteger(n) && n >= 0 ? n.toLocaleString('en-US') : null;
+  }
+  function setCount(id, n) {
+    const formatted = formatCount(n);
+    if (formatted !== null) document.getElementById(id).textContent = formatted;
+  }
+  function cleanName(v) {
+    return String(v || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '');
+  }
+  function mergeMap(snapshot) {
+    if (!baseMap) return;
+    const catalog = Object.assign(Object.create(null), baseMap.country_catalog || {});
+    // Backward-compatible if the first deployment still has the old geography JSON.
+    for (const c of baseMap.countries || []) if (c.code && !catalog[c.code]) catalog[c.code] = c;
+    const aliases = Object.assign(Object.create(null), baseMap.country_aliases || {});
+    for (const [code, c] of Object.entries(catalog)) if (c.name) aliases[cleanName(c.name)] = code;
+    const combined = new Map();
+    let unmapped = 0;
+    for (const row of snapshot.locations) {
+      if (!row || !Number.isSafeInteger(row.count) || row.count <= 0) continue;
+      let code = /^[A-Z]{2}$/.test(String(row.code || '')) ? row.code : '';
+      if (!catalog[code]) code = aliases[cleanName(row.name)] || '';
+      const c = catalog[code];
+      if (!c || !Number.isFinite(c.x) || !Number.isFinite(c.y)) {
+        unmapped += row.count;
+        continue;
+      }
+      const old = combined.get(code);
+      if (old) old.count += row.count;
+      else combined.set(code, {code:code, name:c.name || row.name || code, x:c.x, y:c.y, count:row.count});
+    }
+    const countries = Array.from(combined.values()).sort(function(a,b) { return a.code.localeCompare(b.code); });
+    render(Object.assign({}, baseMap, {countries:countries, unmapped_visits:unmapped, updated_at:snapshot.updated_at}));
+    setMode(true);
+  }
+  async function fetchJson(url) {
+    const controller = new AbortController();
+    const timeout = setTimeout(function() { controller.abort(); }, 10000);
+    try {
+      const r = await fetch(url, {cache:'no-store',credentials:'omit',signal:controller.signal});
+      if (!r.ok) throw new Error('Statistics unavailable');
+      return await r.json();
+    } finally { clearTimeout(timeout); }
+  }
+  async function fallbackCounts() {
+    if (latestLive) return;
+    const day = new Date().toISOString().slice(0,10);
+    await Promise.all([
+      ['visits-today', '?start=' + day + '&end=' + day],
+      ['visits-total', '']
+    ].map(async function(item) {
+      try {
+        const value = (await fetchJson(publicEndpoint + item[1])).count;
+        if (latestLive) return;
+        if (typeof value === 'number') setCount(item[0], value);
+        else if (typeof value === 'string' && /^\d[\d, .\u00a0\u202f]*$/.test(value)) {
+          document.getElementById(item[0]).textContent = value;
+        }
+      } catch (_) {}
+    }));
+  }
+  async function refreshLive() {
+    if (inFlight || document.hidden || location.hostname !== 'junsungpark-rs.github.io') return;
+    inFlight = true;
+    lastAttempt = Date.now();
+    try {
+      const snapshot = await fetchJson(liveEndpoint);
+      if (snapshot.schema !== 1 || !Array.isArray(snapshot.locations) ||
+          formatCount(snapshot.today) === null || formatCount(snapshot.total) === null ||
+          typeof snapshot.updated_at !== 'string') throw new Error('Invalid visitor snapshot');
+      latestLive = snapshot;
+      setCount('visits-today', snapshot.today);
+      setCount('visits-total', snapshot.total);
+      mergeMap(snapshot);
+    } catch (_) {
+      // A temporary live-service failure must not erase valid previous numbers or dots.
+      if (!latestLive) await fallbackCounts();
+    } finally { inFlight = false; }
+  }
   fetch('assets/visitor-map.json', {cache:'no-cache'})
     .then(function (r) { if (!r.ok) throw new Error('Visitor map not yet available'); return r.json(); })
-    .then(render)
-    .catch(function () { showSummary(); });
+    .then(function (data) {
+      baseMap = data;
+      if (latestLive) mergeMap(latestLive);
+      else render(data);
+    }).catch(function () { showSummary(); });
+  refreshLive();
+  setInterval(refreshLive, 30000);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && Date.now() - lastAttempt > 30000) refreshLive();
+  });
 })();
 </script>
 </body></html>

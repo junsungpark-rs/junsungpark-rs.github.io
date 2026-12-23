@@ -16,12 +16,14 @@ jobs:
   publish:
     if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
+    env:
+      PAGES_ARTIFACT: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6.0.3
       - name: Refresh citations and check eligible journal metrics
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
@@ -48,15 +50,34 @@ jobs:
             git commit -m 'Refresh research and visitor statistics'
             git push || echo 'Cache commit could not be pushed; deploying current snapshot only.'
           fi
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6.0.0
       - name: Prepare public files
         run: |
           mkdir -p _site
           cp index.html styles.css script.js metrics.js .nojekyll _site/
           cp -r assets _site/
-      - uses: actions/upload-pages-artifact@v3
+      - name: Upload website artifact
+        uses: actions/upload-pages-artifact@v5.0.1
         with:
+          name: ${{ env.PAGES_ARTIFACT }}
           path: _site
+      # Allow the artifact service to make the new upload available for deployment.
+      - name: Wait for artifact availability
+        run: sleep 20
       - name: Deploy
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5.0.1
+        continue-on-error: true
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}
+      # Retry only deployment, not upload, so a failed attempt cannot create
+      # duplicate artifacts. A final failed deployment still fails the job.
+      - name: Wait before deployment retry
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 45
+      - name: Retry deployment
+        if: steps.deployment.outcome == 'failure'
+        id: deployment_retry
+        uses: actions/deploy-pages@v5.0.1
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}
